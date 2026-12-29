@@ -16,7 +16,7 @@ function ecBaseUrl(): string
 function ecBrowser(string $browserType = 'chromium')
 {
     $host = parse_url(ecBaseUrl(), PHP_URL_HOST);
-    $ip = getenv('DDEV_WEB_IP') ?: '172.19.0.3';
+    $ip = getenv('DDEV_WEB_IP') ?: '172.19.0.2';
 
     $args = [
         '--ignore-certificate-errors',
@@ -26,6 +26,8 @@ function ecBrowser(string $browserType = 'chromium')
     if ($host && filter_var($ip, FILTER_VALIDATE_IP)) {
         $args[] = '--host-resolver-rules=MAP ' . $host . ' ' . $ip;
     }
+
+   
 
     return match ($browserType) {
         'chromium' => Playwright::chromium(['args' => $args]),
